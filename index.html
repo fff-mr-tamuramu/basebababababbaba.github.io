@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO BASEBALL CAREER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  background: #080e1b;
+  color: #edf2fa;
+}
+
+header {
+  padding: 35px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #101d35, #172b4c, #080e1b);
+  border-bottom: 2px solid #c8a75b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 42px);
+  letter-spacing: 3px;
+  color: #e9c878;
+}
+
+header p {
+  color: #aebbd0;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.panel {
+  background: linear-gradient(145deg, #17243a, #101a2c);
+  border: 1px solid #344663;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 25px #0005;
+}
+
+h2 {
+  color: #e9c878;
+  border-bottom: 1px solid #465875;
+  padding-bottom: 12px;
+  margin-top: 0;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 14px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.main-button {
+  background: linear-gradient(135deg, #e8c875, #b88b37);
+  color: #151b27;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.player-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f4d88f;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #293e5e;
+  border: 1px solid #60789e;
+  font-size: 12px;
+  margin: 3px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.info-box {
+  background: #0d1728;
+  border: 1px solid #33445e;
+  padding: 13px;
+  border-radius: 9px;
+}
+
+.info-box small {
+  color: #9eafc8;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.info-box strong {
+  font-size: 19px;
+}
+
+.ability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 13px;
+}
+
+.ability {
+  background: #0d1728;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #30425d;
+}
+
+.ability-name {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 8px;
+  background: #27344a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #b18b42, #f3d78b);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  font-size: 13px;
+}
+
+th {
+  background: #293d5b;
+  color: #f2d58d;
+  padding: 12px 8px;
+}
+
+td {
+  padding: 11px 8px;
+  border-bottom: 1px solid #34445d;
+  text-align: center;
+}
+
+tr:hover td {
+  background: #ffffff09;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.result {
+  background: #0b1525;
+  padding: 16px;
+  border-left: 4px solid #d6b45f;
+  border-radius: 7px;
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+.retired {
+  color: #ff8c8c;
+  font-weight: bold;
+}
+
+.error-box {
+  background: #451b25;
+  border: 1px solid #e66b79;
+  color: #ffd8dc;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: none;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  color: #71829c;
+  padding: 30px;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .panel {
+    padding: 17px;
+  }
+
+  .player-name {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PRO BASEBALL CAREER</h1>
+  <p>THE JOURNEY OF A PROFESSIONAL BASEBALL PLAYER</p>
+</header>
+
+<div class="container">
+
+  <div id="errorBox" class="error-box"></div>
+
+  <div class="panel">
+    <h2>CAREER SIMULATION</h2>
+    <p>新人選手を生成し、プロ野球選手としての人生をシミュレーションします。</p>
+    <button class="main-button" onclick="startCareer()">
+      新人選手を生成してキャリア開始
+    </button>
+  </div>
+
+  <div id="playerPanel" class="panel" style="display:none">
+    <h2>PLAYER PROFILE</h2>
+    <div id="profile"></div>
+  </div>
+
+  <div id="abilityPanel" class="panel" style="display:none">
+    <h2>PLAYER ABILITIES</h2>
+    <div id="abilities" class="ability-grid"></div>
+  </div>
+
+  <div id="controlPanel" class="panel" style="display:none">
+    <h2>SEASON MANAGEMENT</h2>
+    <div id="status"></div>
+    <button class="main-button" id="nextButton" onclick="nextSeason()">
+      次のシーズンへ進む
+    </button>
+  </div>
+
+  <div id="resultPanel" class="panel" style="display:none">
+    <h2>SEASON REPORT</h2>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div id="historyPanel" class="panel" style="display:none">
+    <h2>CAREER HISTORY</h2>
+    <div class="table-wrap">
+      <table id="careerTable"></table>
+    </div>
+  </div>
+
+  <div id="retirementPanel" class="panel" style="display:none">
+    <h2>CAREER SUMMARY</h2>
+    <div id="retirement"></div>
+    <button class="main-button" onclick="startCareer()">
+      次の選手を生成する
+    </button>
+  </div>
+
+</div>
+
+<footer>PRO BASEBALL CAREER SIMULATOR</footer>
+
+<script>
+
+// ==============================
+// 基本データ
+// ==============================
+
+const teams = [
+  "巨人","阪神","DeNA","広島","ヤクルト","中日",
+  "ソフトバンク","日本ハム","ロッテ","楽天","オリックス","西武"
+];
+
+const origins = [
+  {name:"高校",rate:30,age:18},
+  {name:"大学",rate:38,age:22},
+  {name:"社会人",rate:20,age:23},
+  {name:"独立リーグ",rate:5,age:22},
+  {name:"海外",rate:1,age:22},
+  {name:"中学生",rate:1,age:16},
+  {name:"草野球",rate:1,age:20},
+  {name:"専門学校",rate:1,age:20},
+  {name:"25歳以上の新人",rate:3,age:25}
+];
+
+const growthTypes = [
+  {name:"早熟",rate:32,min:19,max:26},
+  {name:"普通",rate:38,min:26,max:31},
+  {name:"晩成",rate:19,min:29,max:34},
+  {name:"超晩成",rate:11,min:32,max:38}
+];
+
+const names = [
+  "山田","佐藤","田中","鈴木","高橋",
+  "中村","森","小林","伊藤","吉田",
+  "山本","村上","岡本","松本","石井"
+];
+
+const firstNames = [
+  "太郎","翔","大輔","健太","悠真",
+  "拓也","颯太","直樹","蓮","陽翔",
+  "和真","大翔"
+];
+
+let player = null;
+let careerHistory = [];
+let retired = false;
+
+
+// ==============================
+// 共通関数
+// ==============================
+
+function random(min,max) {
+  return Math.floor(Math.random() * (max-min+1)) + min;
+}
+
+function choose(list) {
+  const total = list.reduce((sum,item)=>sum+item.rate,0);
+  let r = Math.random()*total;
+
+  for (const item of list) {
+    r -= item.rate;
+    if (r < 0) return item;
+  }
+
+  return list[list.length-1];
+}
+
+function safeNumber(value) {
+  return Number.isFinite(value) ? value : 0;
+}
+
+function formatSalary(value) {
+  value = safeNumber(value);
+
+  if (value >= 10000) {
+    const oku = Math.floor(value/10000);
+    const man = Math.floor(value%10000);
+
+    return oku+"億"+(man>0 ? man+"万円" : "円");
+  }
+
+  return Math.floor(value)+"万円";
+}
+
+
+// ==============================
+// 新人選手生成
+// ==============================
+
+function startCareer() {
+
+  try {
+
+    document.getElementById("errorBox").style.display = "none";
+
+    const origin = choose(origins);
+    const growth = choose(growthTypes);
+
+    let age = origin.age;
+
+    if (origin.name === "25歳以上の新人") {
+      age = random(25,29);
+    }
+
+    const type = Math.random()<0.55 ? "野手" : "投手";
+
+    const abilities = {};
+
+    const abilityNames = type==="野手"
+      ? ["ミート","パワー","走力","肩","捕球","守備"]
+      : ["球速","コントロール","スタミナ","球威","変化球","クイック"];
+
+    abilityNames.forEach(name=>{
+
+      let min = 15;
+      let max = 60;
+
+      if (name==="走力") max=70;
+      if (name==="肩") max=65;
+
+      if (name==="球速") {
+        min=35;
+        max=65;
+      }
+
+      if (name==="スタミナ") {
+        min=25;
+        max=65;
+      }
+
+      let adjustment=0;
+
+      if (origin.name==="高校") adjustment=-3;
+      if (origin.name==="社会人") adjustment=5;
+      if (origin.name==="中学生") adjustment=-8;
+      if (origin.name==="草野球") adjustment=-8;
+      if (origin.name==="25歳以上の新人") adjustment=-3;
+
+      abilities[name]=Math.max(
+        5,
+        Math.min(85,random(min,max)+adjustment)
+      );
+
+    });
+
+    player = {
+
+      name:
+        names[random(0,names.length-1)]+" "+
+        firstNames[random(0,firstNames.length-1)],
+
+      type:type,
+      origin:origin.name,
+
+      age:age,
+      ageAtStart:age,
+
+      team:teams[random(0,teams.length-1)],
+
+      growth:growth.name,
+      peakAge:random(growth.min,growth.max),
+
+      potential:random(35,100),
+      growthRate:Math.random()*0.8+0.6,
+
+      abilities:abilities,
+
+      salary:700,
+      draft:random(1,6),
+
+      years:0,
+
+      totalGames:0,
+      totalHits:0,
+      totalHR:0,
+      totalWins:0,
+      totalStrikeouts:0,
+      totalInnings:0,
+      totalEarnedRuns:0,
+      totalSalary:0,
+
+      titles:0,
+      releaseCount:0
+    };
+
+    careerHistory=[];
+    retired=false;
+
+    document.getElementById("playerPanel").style.display="block";
+    document.getElementById("abilityPanel").style.display="block";
+    document.getElementById("controlPanel").style.display="block";
+    document.getElementById("historyPanel").style.display="block";
+
+    document.getElementById("retirementPanel").style.display="none";
+    document.getElementById("resultPanel").style.display="none";
+
+    document.getElementById("nextButton").disabled=false;
+
+    document.getElementById("result").innerHTML =
+      "新人選手がプロ野球の世界に飛び込みました。<br>ここから厳しいプロ生活が始まります。";
+
+    updateProfile();
+    updateAbilities();
+    updateStatus();
+    updateHistory();
+
+  } catch(error) {
+    showError(error);
+  }
+}
+
+
+// ==============================
+// エラー表示
+// ==============================
+
+function showError(error) {
+
+  const box=document.getElementById("errorBox");
+
+  box.style.display="block";
+
+  box.textContent=
+    "プログラムでエラーが発生しました。\n"+
+    error.message+"\n"+
+    (error.stack || "");
+}
+
+
+// ==============================
+// 能力成長・衰退
+// ==============================
+
+function getAbility(name) {
+
+  const base=player.abilities[name];
+
+  const age=player.age;
+  const startAge=player.ageAtStart;
+
+  let change=0;
+
+  if (age<player.peakAge) {
+
+    change=
+      (age-startAge)*
+      0.9*
+      player.growthRate;
+
+  } else {
+
+    change=
+      (player.peakAge-startAge)*
+      0.9*
+      player.growthRate
+      -(age-player.peakAge)*1.5;
+  }
+
+  change*=player.potential/70;
+
+  return Math.max(
+    1,
+    Math.min(100,Math.round(safeNumber(base+change)))
+  );
+}
+
+
+// ==============================
+// プロフィール
+// ==============================
+
+function updateProfile() {
+
+  document.getElementById("profile").innerHTML=`
+
+    <div class="player-name">${player.name}</div>
+
+    <span class="badge">${player.team}</span>
+    <span class="badge">${player.type}</span>
+    <span class="badge">${player.origin}出身</span>
+
+    <div class="profile-grid">
+
+      <div class="info-box">
+        <small>年齢</small>
+        <strong>${player.age}歳</strong>
+      </div>
+
+      <div class="info-box">
+        <small>ドラフト</small>
+        <strong>${player.draft}位</strong>
+      </div>
+
+      <div class="info-box">
+        <small>成長タイプ</small>
+        <strong>${player.growth}</strong>
+      </div>
+
+      <div class="info-box">
+        <small>推定全盛期</small>
+        <strong>${player.peakAge}歳</strong>
+      </div>
+
+      <div class="info-box">
+        <small>潜在能力</small>
+        <strong>${player.potential}</strong>
+      </div>
+
+      <div class="info-box">
+        <small>年俸</small>
+        <strong>${formatSalary(player.salary)}</strong>
+      </div>
+
+    </div>
+  `;
+}
+
+
+// ==============================
+// 能力表示
+// ==============================
+
+function updateAbilities() {
+
+  let html="";
+
+  for (const name in player.abilities) {
+
+    const value=getAbility(name);
+
+    html+=`
+
+      <div class="ability">
+
+        <div class="ability-name">
+          <span>${name}</span>
+          <strong>${value}</strong>
+        </div>
+
+        <div class="bar">
+          <div class="bar-inner" style="width:${value}%"></div>
+        </div>
+
+      </div>
+
+    `;
+  }
+
+  document.getElementById("abilities").innerHTML=html;
+}
+
+
+// ==============================
+// 状況表示
+// ==============================
+
+function updateStatus() {
+
+  document.getElementById("status").innerHTML=`
+
+    <p>所属球団：<strong>${player.team}</strong></p>
+    <p>年齢：<strong>${player.age}歳</strong></p>
+    <p>プロ${player.years}年目</p>
+    <p>年俸：<strong>${formatSalary(player.salary)}</strong></p>
+
+  `;
+}
+
+
+// ==============================
+// 野手成績
+// ==============================
+
+function batterSeason() {
+
+  const contact=getAbility("ミート");
+  const power=getAbility("パワー");
+  const speed=getAbility("走力");
+  const defense=getAbility("守備");
+
+  const ability=(contact+power+speed+defense)/4;
+
+  let games=Math.max(
+    0,
+    Math.round((ability-20)*1.2+random(-25,25))
+  );
+
+  games=Math.min(143,games);
+
+  const atBats=Math.round(games*(2.5+Math.random()*1.2));
+
+  const avg=Math.max(
+    0.08,
+    Math.min(0.38,0.13+contact/500+random(-30,30)/1000)
+  );
+
+  const hits=Math.round(atBats*avg);
+
+  let hr=Math.max(
+    0,
+    Math.round(games*(power/100)*0.16+random(-5,5))
+  );
+
+  hr=Math.min(hr,hits);
+
+  let doubles=random(0,Math.max(0,Math.floor(hits*0.25)));
+  doubles=Math.min(doubles,hits-hr);
+
+  let triples=random(0,Math.max(0,Math.floor(hits*0.05)));
+  triples=Math.min(triples,hits-hr-doubles);
+
+  const singles=hits-hr-doubles-triples;
+
+  const totalBases=
+    singles+
+    doubles*2+
+    triples*3+
+    hr*4;
+
+  const bb=Math.max(
+    0,
+    Math.round(games*(contact/100)*0.3)
+  );
+
+  const obp=(hits+bb)/(atBats+bb || 1);
+  const slg=totalBases/(atBats || 1);
+  const ops=obp+slg;
+
+  const rbi=Math.round(hr*2.2+hits*0.35);
+
+  const sb=Math.max(
+    0,
+    Math.round(games*speed/300+random(-4,4))
+  );
+
+  return {
+    games,
+    avg:safeNumber(hits/(atBats || 1)),
+    hits,
+    hr,
+    rbi,
+    sb,
+    ops:safeNumber(ops),
+    atBats
+  };
+}
+
+
+// ==============================
+// 投手成績
+// ==============================
+
+function pitcherSeason() {
+
+  const control=getAbility("コントロール");
+  const stamina=getAbility("スタミナ");
+  const velocity=getAbility("球速");
+  const stuff=getAbility("球威");
+  const breaking=getAbility("変化球");
+
+  const ability=
+    (control+stamina+velocity+stuff+breaking)/5;
+
+  let appearances=Math.max(
+    0,
+    Math.round((ability-20)*1.3+random(-20,20))
+  );
+
+  appearances=Math.min(65,appearances);
+
+  const innings=Math.round(
+    appearances*(0.8+stamina/30)*10
+  )/10;
+
+  const wins=Math.min(
+    20,
+    Math.max(0,Math.round((ability-35)/8+random(-3,4)))
+  );
+
+  const losses=Math.max(
+    0,
+    Math.round((50-ability)/10+random(-2,4))
+  );
+
+  const strikeouts=Math.max(
+    0,
+    Math.round(innings*(velocity+breaking)/100*0.65)
+  );
+
+  const era=Math.max(
+    0.5,
+    Math.min(10,5.8-ability/20+Math.random()*2)
+  );
+
+  const earnedRuns=Math.round(era*innings/9);
+
+  return {
+    appearances,
+    innings,
+    wins,
+    losses,
+    strikeouts,
+    era:safeNumber(era),
+    earnedRuns
+  };
+}
+
+
+// ==============================
+// 年俸
+// ==============================
+
+function calculateSalary(season) {
+
+  let performance=0;
+
+  if (player.type==="野手") {
+
+    performance=
+      season.hr*35+
+      season.hits*1.5+
+      season.rbi*1.5+
+      Math.max(0,season.ops-0.7)*5000;
+
+  } else {
+
+    performance=
+      season.wins*100+
+      season.strikeouts*1.5+
+      Math.max(0,3.5-season.era)*400;
+  }
+
+  let abilityTotal=0;
+
+  for (const name in player.abilities) {
+    abilityTotal+=getAbility(name);
+  }
+
+  const bonus=Math.max(0,abilityTotal-240)*2;
+
+  let newSalary=player.salary*0.75+performance+bonus;
+
+  if (performance<100) {
+    newSalary=player.salary*0.75;
+  }
+
+  player.salary=Math.max(
+    300,
+    Math.min(120000,Math.round(safeNumber(newSalary)))
+  );
+}
+
+
+// ==============================
+// 戦力外判定
+// ==============================
+
+function releaseRisk(season) {
+
+  const age=player.age;
+
+  let risk=0.03;
+
+  if (age>=23) risk+=(age-22)*0.045;
+  if (age>=27) risk+=(age-26)*0.12;
+  if (age>=30) risk+=(age-29)*0.12;
+
+  let performance=0;
+
+  if (player.type==="野手") {
+
+    performance=
+      season.games/143*0.3+
+      season.ops*0.7;
+
+  } else {
+
+    performance=
+      season.appearances/60*0.2+
+      Math.max(0,1-season.era/8)*0.8;
+  }
+
+  if (performance<0.35) risk+=0.20;
+
+  if (player.potential>80 && age<25) risk-=0.12;
+
+  if (player.draft<=2) risk-=0.06;
+
+  if (player.draft>=5) risk+=0.04;
+
+  if (player.salary>5000 && performance<0.5) risk+=0.12;
+
+  return Math.max(0.01,Math.min(0.85,risk));
+}
+
+
+// ==============================
+// 他球団の獲得
+// ==============================
+
+function otherTeamOffer(season) {
+
+  let chance=0.10;
+
+  if (player.age<=25) chance+=0.20;
+
+  if (player.potential>=70) chance+=0.25;
+
+  if (player.type==="野手" && season.ops>=0.7) {
+    chance+=0.20;
+  }
+
+  if (player.type==="投手" && season.era<=3.5) {
+    chance+=0.20;
+  }
+
+  chance-=player.releaseCount*0.08;
+
+  chance=Math.max(0.02,Math.min(0.75,chance));
+
+  if (Math.random()<chance) {
+
+    const candidates=teams.filter(team=>team!==player.team);
+
+    player.team=candidates[random(0,candidates.length-1)];
+
+    player.salary=Math.min(
+      player.salary,
+      Math.max(400,Math.round(player.salary*0.7))
+    );
+
+    return true;
+  }
+
+  return false;
+}
+
+
+// ==============================
+// 次のシーズン
+// ==============================
+
+function nextSeason() {
+
+  try {
+
+    if (!player || retired) return;
+
+    player.years++;
+    player.age++;
+
+    const season=player.type==="野手"
+      ? batterSeason()
+      : pitcherSeason();
+
+    calculateSalary(season);
+
+    player.totalSalary+=player.salary;
+
+    let report=`
+      <strong>${player.age}歳・${player.years}年目</strong><br>
+      所属：${player.team}<br>
+    `;
+
+    if (player.type==="野手") {
+
+      player.totalGames+=season.games;
+      player.totalHits+=season.hits;
+      player.totalHR+=season.hr;
+
+      report+=`
+        試合：${season.games}試合<br>
+        打率：${season.avg.toFixed(3)}<br>
+        安打：${season.hits}本<br>
+        本塁打：${season.hr}本<br>
+        打点：${season.rbi}打点<br>
+        盗塁：${season.sb}個<br>
+        OPS：${season.ops.toFixed(3)}<br>
+      `;
+
+      if (season.hr>=30 || season.avg>=0.32 || season.ops>=0.9) {
+
+        report+="<br>★ 素晴らしいシーズンを送りました！";
+
+        player.titles++;
+      }
+
+    } else {
+
+      player.totalGames+=season.appearances;
+      player.totalWins+=season.wins;
+      player.totalStrikeouts+=season.strikeouts;
+      player.totalInnings+=season.innings;
+      player.totalEarnedRuns+=season.earnedRuns;
+
+      report+=`
+        登板：${season.appearances}試合<br>
+        勝利：${season.wins}勝<br>
+        敗北：${season.losses}敗<br>
+        防御率：${season.era.toFixed(2)}<br>
+        奪三振：${season.strikeouts}個<br>
+        投球回：${season.innings}回<br>
+      `;
+
+      if (season.wins>=12 || season.era<=2.5) {
+
+        report+="<br>★ 素晴らしいシーズンを送りました！";
+
+        player.titles++;
+      }
+    }
+
+    report+="<br>年俸："+formatSalary(player.salary);
+
+    // 戦力外判定
+
+    if (Math.random()<releaseRisk(season)) {
+
+      player.releaseCount++;
+
+      report+=`
+        <br><br>
+        <span class="retired">戦力外通告を受けました。</span>
+      `;
+
+      const acquired=otherTeamOffer(season);
+
+      if (acquired) {
+
+        report+=`
+          <br>他球団が獲得に名乗りを上げました！
+          <br><strong>${player.team}への移籍が決定！</strong>
+        `;
+
+      } else {
+
+        report+=`
+          <br>他球団からのオファーはありませんでした。
+          <br><strong>現役引退となりました。</strong>
+        `;
+
+        retired=true;
+      }
+    }
+
+    // ベテランの引退判定
+
+    if (!retired && player.age>=40) {
+
+      if (Math.random()<0.5 || player.age>=45) {
+
+        retired=true;
+
+        report+=`
+          <br><br>
+          <strong>年齢を考慮し、現役引退を決断しました。</strong>
+        `;
+      }
+    }
+
+    season.age=player.age;
+    season.team=player.team;
+    season.salary=player.salary;
+
+    careerHistory.push(season);
+
+    document.getElementById("result").innerHTML=report;
+
+    document.getElementById("resultPanel").style.display="block";
+
+    updateProfile();
+    updateAbilities();
+    updateStatus();
+    updateHistory();
+
+    if (retired) {
+      finishCareer();
+    }
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+}
+
+
+// ==============================
+// 年度別成績表
+// ==============================
+
+function updateHistory() {
+
+  let html="<tr><th>年齢</th><th>所属球団</th><th>年俸</th>";
+
+  if (player.type==="野手") {
+
+    html+=`
+      <th>試合</th>
+      <th>打率</th>
+      <th>安打</th>
+      <th>本塁打</th>
+      <th>打点</th>
+      <th>OPS</th>
+    `;
+
+  } else {
+
+    html+=`
+      <th>登板</th>
+      <th>勝利</th>
+      <th>敗北</th>
+      <th>防御率</th>
+      <th>奪三振</th>
+      <th>投球回</th>
+    `;
+  }
+
+  html+="</tr>";
+
+  careerHistory.forEach(s=>{
+
+    html+=`
+      <tr>
+        <td>${s.age}</td>
+        <td>${s.team}</td>
+        <td>${formatSalary(s.salary)}</td>
+    `;
+
+    if (player.type==="野手") {
+
+      html+=`
+        <td>${s.games}</td>
+        <td>${s.avg.toFixed(3)}</td>
+        <td>${s.hits}</td>
+        <td>${s.hr}</td>
+        <td>${s.rbi}</td>
+        <td>${s.ops.toFixed(3)}</td>
+      `;
+
+    } else {
+
+      html+=`
+        <td>${s.appearances}</td>
+        <td>${s.wins}</td>
+        <td>${s.losses}</td>
+        <td>${s.era.toFixed(2)}</td>
+        <td>${s.strikeouts}</td>
+        <td>${s.innings}</td>
+      `;
+    }
+
+    html+="</tr>";
+
+  });
+
+  document.getElementById("careerTable").innerHTML=html;
+}
+
+
+// ==============================
+// 引退後のまとめ
+// ==============================
+
+function finishCareer() {
+
+  document.getElementById("nextButton").disabled=true;
+
+  document.getElementById("retirementPanel").style.display="block";
+
+  let summary=`
+
+    <div class="player-name">${player.name}</div>
+
+    <p>${player.age}歳で現役引退</p>
+
+    <p>プロ生活：${player.years}年間</p>
+
+    <p>生涯年俸：${formatSalary(player.totalSalary)}</p>
+
+    <p>特別な活躍をしたシーズン：${player.titles}回</p>
+
+  `;
+
+  if (player.type==="野手") {
+
+    summary+=`
+
+      <p>通算試合：${player.totalGames}試合</p>
+      <p>通算安打：${player.totalHits}本</p>
+      <p>通算本塁打：${player.totalHR}本</p>
+
+    `;
+
+  } else {
+
+    summary+=`
+
+      <p>通算登板：${player.totalGames}試合</p>
+      <p>通算勝利：${player.totalWins}勝</p>
+      <p>通算奪三振：${player.totalStrikeouts}個</p>
+
+    `;
+  }
+
+  document.getElementById("retirement").innerHTML=summary;
+}
+
+</script>
+
+</body>
+</html>
